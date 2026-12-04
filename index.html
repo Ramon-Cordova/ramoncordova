@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon Cordova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, nocturnal, a little uncanny; same as the old Squarespace landing
+   IDEA: a doorway with two doors, one melting, one seen through a noisy screen
+   PICTURE: the liquid title and the grainy Kisezers photo, both live WebGL
+   COLOUR and TYPE: black field, white type; Inter for the name, Poppins for the doors
+   LAYOUT: one centred column, name pinned top left */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.55)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.name{position:fixed;top:clamp(18px,3vw,34px);left:clamp(18px,4vw,48px);z-index:2;margin:0;font:500 clamp(20px,2.6vw,34px)/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+main{width:min(1240px,90vw);min-height:100vh;margin:0 auto;padding:clamp(90px,12vh,130px) 0 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:center;column-gap:clamp(28px,5vw,80px);row-gap:clamp(22px,3vw,34px)}
+.title{grid-column:1;grid-row:1}.photo{grid-column:2;grid-row:1}.d1{grid-column:1;grid-row:2}.d2{grid-column:2;grid-row:2}
+@media(max-width:760px){main{width:min(560px,88vw);grid-template-columns:minmax(0,1fr);min-height:0;align-content:start}.title,.photo,.d1,.d2{grid-column:1}.title{grid-row:1}.d1{grid-row:2}.photo{grid-row:3}.d2{grid-row:4}.door.two{max-width:220px}}
+.fx{position:relative;width:100%;margin:0}
+.fx canvas,.fx img{display:block;width:100%;height:auto}
+.fx img.fallback{display:none}
+.fx.nogl canvas{display:none}.fx.nogl img.fallback{display:block}
+.title{width:100%}
+@media(max-width:760px){.title{width:104%;margin:-6% 0 -5%}}
+.door{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 22px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:500 17px/1.3 Poppins,sans-serif;background:transparent;transition:background .25s,color .25s}
+.door:hover,.door:focus-visible{background:var(--ink);color:#000;outline:none}
+</style>
+<h1 class="name">RAMON CORDOVA</h1>
+<main>
+  <figure class="fx title" data-mode="liquid" data-src="title.png" data-w="2333" data-h="1584">
+    <canvas aria-label="The Archive on Unstable Things"></canvas>
+    <img class="fallback" src="title.png" alt="The Archive on Unstable Things">
+  </figure>
+  <a class="door d1" href="https://archiveonunstablethings.com">Explore the Archive</a>
+  <figure class="fx photo" data-mode="grain" data-src="lake.jpg" data-w="1800" data-h="1350">
+    <canvas aria-label="A figure on the frozen lake at Ķīšezers, beside an empty timber frame"></canvas>
+    <img class="fallback" src="lake.jpg" alt="A figure on the frozen lake at Ķīšezers, beside an empty timber frame">
+  </figure>
+  <a class="door two d2" href="/work/">Architecture and Research</a>
+</main>
+
+
+
+
+<script>
+{
+const P={mi:10,ms:20,sc:4,gi:77};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform sampler2D tex;uniform float t,mode,amt,spd,scl,asp;uniform vec2 res;varying vec2 v;
+vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 m289(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 perm(vec3 x){return m289(((x*34.)+1.)*x);}
+float sn(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=m289(i);
+vec3 p=perm(perm(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;
+vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;
+m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){
+  vec2 uv=v;
+  if(mode<.5){
+    float T=t*spd*.012;
+    vec2 q=vec2(uv.x*asp,uv.y)*scl;
+    vec2 w=vec2(sn(q+vec2(0.,T*1.3)),sn(q*1.17+vec2(7.1,3.7)+vec2(T*.4,T)));
+    vec2 q2=q+w*.45;
+    vec2 off=vec2(sn(q2+vec2(1.7,9.2)-vec2(0.,T)),sn(q2+vec2(8.3,2.8)+vec2(0.,T*.8)));
+    off*=amt*.0006;
+    vec4 c=texture2D(tex,clamp(uv+off,0.,1.));
+    float sh=1.-.07*clamp(dot(off,vec2(.7,.7))/(amt*.0006+1e-4),-1.,1.);
+    gl_FragColor=vec4(c.rgb*sh,1.);
+  }else{
+    vec4 c=texture2D(tex,uv);
+    float f=floor(t*9.);
+    vec2 jump=vec2(hash(vec2(f,1.7)),hash(vec2(3.1,f)))*977.;
+    float g=hash(floor(gl_FragCoord.xy)+floor(jump));
+    float n=g-.5;
+    float lum=dot(c.rgb,vec3(.299,.587,.114));
+    float k=amt*.0021*(.65+.35*(1.-abs(lum-.5)*2.));
+    gl_FragColor=vec4(clamp(c.rgb+n*k,0.,1.),1.);
+  }
+}`;
+
+function setup(fig){
+  const cv=fig.querySelector('canvas');
+  const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
+  if(!gl){fig.classList.add('nogl');return;}
+  const mk=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
+  const pr=gl.createProgram();
+  try{gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);}
+  catch(e){console.warn(e);fig.classList.add('nogl');return;}
+  gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};['t','mode','amt','spd','scl','asp','res'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const W=+fig.dataset.w,H=+fig.dataset.h,isLiquid=fig.dataset.mode==='liquid';
+  cv.width=W>1600?1600:W;cv.height=Math.round(cv.width*H/W);
+  const fit=()=>{const dpr=Math.min(devicePixelRatio||1,2);const w=Math.round(cv.clientWidth*dpr);if(w>0){cv.width=w;cv.height=Math.round(w*H/W);gl.viewport(0,0,cv.width,cv.height);}};
+  const ro=new ResizeObserver(fit);ro.observe(cv);
+  const img=new Image();
+  img.onload=()=>{
+    const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    gl.uniform1f(U.mode,isLiquid?0:1);gl.uniform1f(U.asp,W/H);
+    let visible=true;
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(cv);
+    const t0=performance.now();
+    const draw=now=>{
+      if(visible){
+        gl.uniform1f(U.t,reduce?0:(now-t0)/1000);
+        gl.uniform1f(U.amt,isLiquid?P.mi:P.gi);
+        gl.uniform1f(U.spd,P.ms);gl.uniform1f(U.scl,P.sc);
+        gl.uniform2f(U.res,cv.width,cv.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      }
+      if(!reduce)requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  };
+  img.onerror=()=>fig.classList.add('nogl');
+  img.src=fig.dataset.src;
+}
+document.querySelectorAll('.fx').forEach(setup);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon Cordova: Architecture and Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, archival, a record rather than a shop window
+   IDEA: the same black room as the landing, now with a drawer of projects
+   PICTURE: project covers seen through the same noisy screen as the landing photo
+   COLOUR and TYPE: black field, white and grey type; Inter for names, Poppins for headings
+   LAYOUT: one column of work, each project opening into text then images */
+:root{color-scheme:dark;--bg:#000;--ink:#f2f2f2;--dim:#9b9b9b;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:clamp(16px,2.6vw,30px) clamp(18px,4vw,48px) 14px;background:linear-gradient(#000 70%,rgba(0,0,0,0))}
+.name{font:500 clamp(20px,2.4vw,30px)/1 Inter,Helvetica,Arial,sans-serif;text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;gap:22px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--dim);padding:6px 0}
+.top nav a[aria-current=page],.top nav a:hover{color:var(--ink)}
+main{padding:0 clamp(18px,4vw,48px) 80px;max-width:1240px;margin:0 auto}
+@media(max-width:600px){.top{background:#000;padding-bottom:10px;border-bottom:1px solid var(--line)}}
+.view{display:none}.view.on{display:block}
+.lede{font:400 clamp(26px,3.4vw,40px)/1.1 Poppins,sans-serif;margin:clamp(24px,5vw,56px) 0 clamp(26px,4vw,44px);text-wrap:balance}
+</style>
+<header class="top">
+  <a class="name" id="home" href="#">RAMON CORDOVA</a>
+  <nav aria-label="Sections">
+    <a href="#work" data-v="work">Work</a>
+    <a href="#publications" data-v="publications">Publications</a>
+    <a href="#contact" data-v="contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+.grain{position:relative;overflow:hidden;background:#111}
+.grain img{display:block;width:100%;height:100%;object-fit:cover}
+.grain::after{content:"";position:absolute;inset:0;background-image:var(--n0);background-size:var(--nsz,128px) var(--nsz,128px);mix-blend-mode:overlay;opacity:.2;pointer-events:none;animation:grain .44s steps(1) infinite}
+@keyframes grain{0%{background-image:var(--n0)}25%{background-image:var(--n1)}50%{background-image:var(--n2)}75%{background-image:var(--n3)}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{text-decoration:none;display:block}
+.tile .grain{aspect-ratio:4/3;border-radius:2px}
+.tile .grain img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.15)}
+.tile:hover .grain img,.tile:focus-visible .grain img{transform:scale(1.035);filter:none}
+.tile:focus-visible{outline:1.5px solid var(--ink);outline-offset:6px}
+.tile h3{font:500 17px/1.3 Poppins,sans-serif;margin:12px 0 2px}
+.tile p{margin:0;color:var(--dim);font-size:14px}
+</style>
+<main>
+<section class="view" id="v-work" aria-label="Work">
+  <h1 class="lede">Spatial design and research</h1>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<style>
+.back{display:inline-block;margin:clamp(18px,3vw,34px) 0 0;color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
+.back:hover{color:var(--ink)}
+.ph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,64px);margin:clamp(18px,3vw,30px) 0 clamp(34px,5vw,60px)}
+@media(max-width:860px){.ph{grid-template-columns:minmax(0,1fr)}}
+.ph h1{font:500 clamp(32px,4.4vw,52px)/1.05 Poppins,sans-serif;margin:0 0 10px;text-wrap:balance}
+.ph .meta{color:var(--dim);margin:0 0 20px}
+.ph dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.ph dt{color:var(--dim)}.ph dd{margin:0}
+.ph .txt p{margin:0 0 1.05em;max-width:66ch;color:#dedede}
+.ph blockquote{margin:0 0 1.6em;padding-left:18px;border-left:1px solid var(--line);color:#bdbdbd;font-style:italic;max-width:62ch}
+.ph blockquote cite{display:block;margin-top:8px;font-style:normal;color:var(--dim);font-size:14px}
+.vid{margin:0 0 clamp(24px,3vw,40px)}
+.vid video{display:block;width:100%;height:auto;background:#111}
+.vid figcaption{color:var(--dim);font-size:13px;margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.gal button{display:block;padding:0;border:0;background:#111;cursor:zoom-in}
+.gal button.wide{grid-column:1/-1}
+.gal img{display:block;width:100%;height:auto}
+@media(max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
+.pn{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(40px,6vw,80px);padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.pn a{text-decoration:none;color:var(--dim);padding:6px 0}.pn a:hover{color:var(--ink)}
+.pn span{display:block;font-size:12px;color:#6f6f6f}
+</style>
+<section class="view" id="v-project" aria-live="polite"></section>
+
+<style>
+.pubs{list-style:none;margin:0;padding:0;max-width:920px}
+.pubs li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.pubs li:last-child{border-bottom:1px solid var(--line)}
+.pubs .y{color:var(--dim);font-variant-numeric:tabular-nums}
+.pubs h3{font:500 18px/1.35 Poppins,sans-serif;margin:0 0 6px}
+.pubs .a{margin:0 0 4px;color:#dedede}
+.pubs .w{margin:0;color:var(--dim);font-size:14px}
+@media(max-width:560px){.pubs li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="view" id="v-publications" aria-label="Publications">
+  <h1 class="lede">Publications</h1>
+  <ol class="pubs" id="pubs"></ol>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.contact .big{font:400 clamp(22px,3vw,34px)/1.3 Poppins,sans-serif;margin:0 0 18px;overflow-wrap:anywhere}
+.contact p{color:var(--dim);margin:0 0 8px}
+.contact .grain{aspect-ratio:4/3}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-contact" aria-label="Contact">
+  <h1 class="lede">Contact</h1>
+  <div class="contact">
+    <div>
+      <p class="big">ramon_cordovag@ outlook.com</p>
+      <p>Riga, Latvia</p>
+      <p>Drawings live elsewhere, in <a href="#" id="archLink">The Archive on Unstable Things</a>.</p>
+    </div>
+    <div class="grain"><img src="img/kisezers-11_s.jpg" alt="A figure on the frozen lake at Ķīšezers, beside an empty timber frame" loading="lazy"></div>
+  </div>
+</section>
+</main>
+
+<style>
+.lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;cursor:pointer;color:var(--ink);padding:10px 14px;font:13px Inter,sans-serif;min-height:44px}
+.lb .x{top:10px;right:10px}.lb .p{left:6px;top:50%;transform:translateY(-50%);font-size:22px}.lb .n{right:6px;top:50%;transform:translateY(-50%);font-size:22px}
+.lb .c{position:absolute;left:18px;top:20px;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.lb{padding:56px 10px}.lb .p,.lb .n{top:auto;bottom:8px;transform:none}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <span class="c" id="lbc"></span><img id="lbi" alt="">
+  <button class="x" id="lbx">Close</button>
+  <button class="p" id="lbp" aria-label="Previous">←</button>
+  <button class="n" id="lbn" aria-label="Next">→</button>
+</div>
+
+<script>
+{
+const LANDING='/';
+const ARCHIVE='https://archiveonunstablethings.com';
+const P=[{"slug":"sansusi","title":"Zembārs","place":"Aknīste, Latvia","year":"2023","credits":[["Design","Ramon Cordova Gonzalez and Niklāvs Krievs"]],"paras":["ZEMBĀRS (SOIL-BAR) IS a food court area proposal for the Sansusī Festival that employs soil and other locally sourced materials, to bring the visitors into a place of coexistence, not only with each other, but also with nature. Through the careful arranging of soil-bags in the territory, emerges a new landscape, where food caterers and festival goers meet, without disrupting the forest’s life. It is an architecture that emphasizes and celebrates simplicity in the construction and offers an alternative in times of scarcity. Moreover, the proposal not only focuses on what happens during the festival, but after it, devising a strategy for seamless integration with the existing forest landscape in time. On site there is an already established forest path that crosses directly through the food court area. The proposal is to use it as the central axis from which the spaces will be organized. The path delimits a clear area surrounded by birch trees where the land is mostly leveled and can be used. Additionally, from one side the space is enclosed by a former foundation which is to be integrated in the proposal.","The soil filled bags are laid in such way they enclose the space, while providing spaces for seating. Meanwhile, since the side of the existing foundations is already in use for sitting, the proposal is to extend that by adding some soil-bags form in the space contained by the foundations, increasing the surface where people can enjoy the forest while eating and resting. The soil-bags are arranged in three lines that divide the food court space into different zones: a queuing zone, a food caterer zone and a storage zone. The foldable wooden structures provide caterers with coverage from the climate and a space for closed off storage. These structures do not require any form of foundation since they are held in place by the weight of the bags.","The soil-bags will eventually biodegrade, thus in future editions of the festival, the visitors will be able to enjoy a food court that is seamlessly integrated to the natural landscape of the forest. Additionally, the proposed arrangement of the structures suggests a potential expansion of the court following the curved shape. In a similar way, additional stalls can be added and can have different functions. Meanwhile, the foundation area can become an additional stage if needed."],"imgs":[["sansusi-01",1371,1600],["sansusi-02",1600,933],["sansusi-03",1600,933],["sansusi-04",1600,1545],["sansusi-05",1600,1199],["sansusi-06",1600,1199],["sansusi-07",1600,1199],["sansusi-08",1600,1199],["sansusi-09",1600,1131]],"cover":["sansusi-cover",1371,1600],"video":null},{"slug":"arko","title":"How will tomorrow be different?","place":"Riga, Latvia","year":"2022","credits":[],"paras":["Ar ko atšķirsies rītdiena? (How will tomorrow be different?) explores the passing of time in a territory next to the lake Ķīšezers in Riga. The territory in question, which remains largely hidden behind a regular wall, has been used for real estate, education, recreation and military purposes. For many years its uses have been transforming, leaving behind the footprint from what once was. At the time of the recording, it was mostly abandoned. Interestingly, the closer to the lake the wilder it becomes, as if the city slowly disintegrated as one approaches the water. The force of the lake, the plants, the mushrooms, the animals, constantly reclaim those ruins for themselves, creating novel configurations in space: moss taking over rubble, tires becoming plant pots, concrete blocks becoming burrows… It seems unavoidable, however, that sooner or later some new development will arrive. Will they consider what is already in motion there? Or will they approach it as if it was a blank slate? The question is not if tomorrow will it be different, but rather how will it be different?"],"imgs":[],"cover":["arko-cover",1600,899],"video":"how-will-tomorrow-be-different.mp4"},{"slug":"kisezers","title":"Becoming Territory","place":"Riga, Latvia","year":"2021","credits":[["Design","Ramon Cordova Gonzalez and Signe Pērkone"],["Construction","Edijs Matulis and Niklāvs Krievs"]],"paras":["The practice of architecture largely understands the territory as a receptacle for spatial interventions, considering it almost exclusively from a quantitative point of view. In other words, the main aspects considered about a given territory are its area and proportions, possible square meters to build and cost of the land, just to name a few. The reduction of the territory to its purely measurable aspects, leads to visualize it as a tabula rasa, a blank canvas.","But are those measurable aspects all what constitutes a territory? How does one consider the non-measurable/non-quantitative aspects of a territory? How does one consider the potentials of a territory, what it can do? Moreover, if a territory is not a passive receiver, how does one work together with what already exists there?","Beyond the purely quantitative, a territory is a set of relations. It is formed by countless number of interactions that occur at a particular time. This set of relations become a whole that cannot be reduced to the parts that conform it. These relations are qualitative ones, not quantitative. They affect qualitatively the territory and constitute it as an ever-moving process. To make all this clearer, it is necessary to observe specific situations like the one from which this proposal departed.","This territory was a semi-abandoned place next to lake Kisezers, in Riga. It has witnessed different uses through the years: military facility, university, real estate development, dumpster. All these have left a footprint, a set of layers still visible nowadays in the form of modern ruins. However, for years now it has been partially abandoned. One the one hand, the lake front, its proximity to the city center, the presence of different kinds of institutions and a couple of isolated, yet fully inhabited buildings in the area, make the human presence still palpable. On the other hand, its unclear connection to the city, the known military and police presence, the impossibility to read it as an entirely public or private place and the lack of knowledge of its existence, tend to make it largely undisturbed. The combination of both conditions is the reason why very specific and unique ways to inhabit this place can occur. That is how animals appropriate construction debris to make burrows, or how an ex-parking lot for war tanks becomes an improvised drifting track, or how the ramp to access the water for military amphibian vehicles can serve as a place to observe art performances that use the lake as a stage. In other words, these unexpected interactions change qualitatively the condition of the territory constantly.","The premise of this project is that in order to speculate what the territory can do, it is necessary to experiment within. If these qualitative changes are the product of novel interactions, it follows that by introducing certain elements one might be able to observe how the territory absorbs them in time and potentially reveal something about itself.","The elements used for the first round of experimentation were a set of modular structures comprised of a robust timber frame with a roof and a horizontal surface that can be manually positioned in three different heights to broaden the scope of the structure’s use, especially when several modules are combined. The structure is designed to be introduced into the territory as a disruptor that triggers new relations and offers indeterminate yet discernible ways of engaging with the environment. While to the human it offers such affordances as sitting, leaning, placing objects, sheltering, and others, which are then imbued with social meanings such as ‘bench’, ‘picnic table’, ‘market stall’, etc., to an animal the structure offers completely different affordances responding to their specific way of being in the world, while to non-living beings it represents matter and surface. These interventions must be seen as a parameter and its significance at this stage lies not in its form as a final object but in what happens to it in the territory, how it is engaged with and what potentials it enables. Referring to an intervention as a parameter points to the fact that it is meant to be manipulated and later on updated according to the discoveries made throughout its relation to the physical aspects of the territory. It is a way to ‘palpate’ the territory lightly in order to reveal its capacities and activate different areas. The palpation process differs from aimless and random experimentation by being an active and reciprocal engagement with the specificity of the places where these elements are introduced.","This way of working allows the territory to express itself, as opposed to predetermining what should be done there based on preestablished values that inhibit its agency; instead, it is setting out on a path of discovering what it might be capable of."],"imgs":[["kisezers-01",1600,1067],["kisezers-02",1600,1131],["kisezers-03",1600,1200],["kisezers-04",1600,1131],["kisezers-05",1600,1131],["kisezers-06",1600,1131],["kisezers-07",1600,1131],["kisezers-08",1600,1067],["kisezers-09",1600,1067],["kisezers-10",1600,1067],["kisezers-11",1600,1200],["kisezers-12",1600,1067],["kisezers-13",1600,1200],["kisezers-14",1600,1067],["kisezers-15",1200,1600],["kisezers-16",1600,1067],["kisezers-17",1600,1200]],"cover":["kisezers-cover",1600,1200],"video":null},{"slug":"t32","title":"T32","place":"Yucatán, Mexico","year":"2020","credits":[["Design","Ramon Cordova Gonzalez and Signe Pērkone"],["Visualizations","Perspectivas Javier"]],"paras":["Along the Yucatan coast most of the plots of land in the first line facing the sea have little width in relation to their depth. In this case, the plot had 18m (of which only 16 were usable for construction) by 225m. The requested program consisted of a villa with three bedrooms facing the sea and two or three additional villas in the back. The client assumed that because of the width of the land it was only possible for the main building to have the sea view. The challenge thus, was to deliver a project that met the clients’ programmatic needs, but that also provided sea views for every building of the complex and not only the main one.","To achieve this, the units were positioned one behind the other and then “stepped” gradually which ensured that each one had a good segment of uninterrupted view. Additionally, the units were designed wider in the front and narrower in the back, which creates the optical effect of being parallel to the buildings in front, as opposed to behind them.","The units are lifted from the ground to avoid flooding during the hurricane season. The entrance to each unit is through a set of steps that are integrated into the landscape as if they were part of a natural dune. In the front of each unit there is a social area that was conceived as a set of stone platforms that slowly blend into the natural landscape while conforming the pool and terraces. The first level of the units has the possibility to be opened completely in the front and in the back, blurring the boundaries between exterior and interior. The units have a service block that includes the stairs and bathroom positioned to the west. This creates a buffer from the sun incidence in the afternoons, helping to keep the bedrooms cooler for the evenings."],"imgs":[["t32-01",1600,900],["t32-02",1600,1131],["t32-03",1600,1132],["t32-04",1600,521],["t32-05",1600,1236],["t32-06",1600,1236],["t32-07",1600,1236],["t32-08",1600,1236],["t32-09",1600,885],["t32-10",1600,1068],["t32-11",1600,1067],["t32-12",1600,1068]],"cover":["t32-cover",1600,1067],"video":null},{"slug":"fp20","title":"FP20","place":"Quintana Roo, Mexico","year":"2020","credits":[["Design","Ramon Cordova Gonzalez and Signe Pērkone"],["Visualizations","Perspectivas Javier"]],"paras":["The mixed-use development is located in the outskirts of a small city, on the main road that connects it with the coast. The flow of cars is constant and faster compared to the center of the city. The proposal begins as a response to this condition. Firstly, a street that invites the vehicles to drive in was created. The street is oriented in a way that makes the incorporation maneuver feel natural while, by a change of material in the ground, invites the drivers to slow down. This allows to have a closer exposure to the commerce spaces that appear on the sides. The first line of commerce is composed of small retail such as cafes, restaurants and boutiques and it intersperses with the existing vegetation, keeping the larger components like cinema/theater, gym and clinic in a second line. This creates a particular scale, much more human than the regular commercial retail that prevail in the region. In order to maintain the scale, the car park was positioned behind the commerce, out of sight. Finally, at the very center of the project, there are a set of palapas (open-sided structures with a thatched roof made of dried palm leaves) that can be used in various ways, from a craft market to spaces for meeting, or exhibiting local artists work."],"imgs":[["fp20-01",1600,900],["fp20-02",1600,1066],["fp20-03",1600,1066],["fp20-04",1600,1132],["fp20-05",1600,1132],["fp20-06",1600,1132],["fp20-07",1600,1132],["fp20-08",1600,1132],["fp20-09",1600,1132],["fp20-10",1600,1132]],"cover":["fp20-cover",1600,900],"video":null},{"slug":"ecologiasinf","title":"Ecologies of Informality","place":"Tapachula, Mexico","year":"2018","credits":[],"paras":["The project was developed as part of the program Jovenes Creadores (young creators) of the National Fund for Art and Culture, in Mexico. The project consisted in documenting and analyzing the way in which a community mainly formed by Guatemalan migrants inhabited an active landfill near the southern border of Mexico with Guatemala. The goal of the research was to observe the way in which they, in their day-to-day produced spaces by establishing different relations within the territory. As the object of the project were not the spaces themselves but rather their production processes, traditional architectural representation methods, due to their oversimplifying and static nature, were pointless. Instead, four alternative methods of representation were employed. The first, closer to traditional architectural representation, was hand drawing with ink, allowing the accidental nature and messiness of the ink on paper to take place, embracing the unforeseen in an analogical manner to which these structures are lifted in the territory. The second was a video documenting the day-to-day use of the ephemeral spaces created by the inhabitants of the landfill, from humans to dogs to machines and so on. It is particularly interesting to observe the horizontal quality of the relations established. The human does not have higher hierarchical value above animals, machines and other matter. The third was a compilation of satellite images from different years where it is possible to observe the geological impact and change that all the seemingly small actions happening in the landfill plus the constant input of garbage has occasioned in the territory. Finally, a set of samples were taken from the landfill and later cultivated in petri dishes. The intention was to literally bring a fragment of the landfill to a museum 1500 km away and to show how four different agents interacted, and by doing so, configured spaces. Moreover, the petri dishes had different conditions from one to another, proving that the configurations that emerged were the product of the whole, and that if one variable changed, so did the result.","The project was exhibited in the Museum of “Identidades Leonesas” in Leon, Mexico."],"imgs":[["ecologiasinf-01",1600,1131],["ecologiasinf-02",1600,1131],["ecologiasinf-03",1600,1131],["ecologiasinf-04",1600,1192],["ecologiasinf-05",1600,1251],["ecologiasinf-06",1600,739],["ecologiasinf-07",1600,739],["ecologiasinf-08",1600,739],["ecologiasinf-09",1600,739]],"cover":["ecologiasinf-cover",1440,1080],"video":"ecologies-of-informality.mp4"},{"slug":"ecologies","title":"Ecologies of Migration","place":"Chiapas, Mexico","year":"2017","credits":[["Design","Ramon Cordova Gonzalez"]],"paras":["The Soconusco is a region in the southern border of Mexico, that conventionally receives far less attention than its northern counterpart, but where the phenomenon of migration nonetheless has an intricate participation in an ecology that not only engenders the becoming of form, space, matter and subjectivity, but which also shapes specific human practices and relations. The proposal departs from understanding migration not exclusively as a socio-politic-economic phenomenon but as a complex assemblage driven by desire and other, previously unseen forces in a constant process of becoming."],"imgs":[["ecologies-01",1600,1097],["ecologies-02",1600,1089],["ecologies-03",1600,1098],["ecologies-04",1600,1098],["ecologies-05",1600,1098],["ecologies-06",1600,1098],["ecologies-07",1600,1166]],"cover":["ecologies-cover",1600,1098],"video":null},{"slug":"cetram","title":"CETRAM C.U.","place":"Mexico City, Mexico","year":"2014","credits":[["Design","Ramon Cordova Gonzalez"]],"paras":["University City is the main campus of the National Autonomous University of Mexico, in the south of Mexico City. It encloses the Olympic Stadium, around 40 faculties and institutes, the Cultural Center, an ecological reserve, the Central Library, and a few museums. It was built during the 1950s on an ancient solidified lava bed called “El Pedregal”. Currently there are various bus stops and public transport stations used by thousands of people to reach the university facilities every day. The University subway terminal station is the most relevant of them. However, with the increasing expansion and overpopulation of the university and the city in general, the idea of renewing the station became relevant under the premise of making it not only a subway station but a general public transport hub, in Mexico known as CETRAM.","The proposal was developed from understanding the CETRAM not only as a transitional space but as a destination in itself. Taking advantage of the ecological and cultural potential that the University City offers it is possible to create a gateway to both the ecological reserve of Pedregal de San Angel and the Cultural Zone of the university, which allows the people to make art and nature a part of their daily routine.","The building functions as a pivot, an element that takes advantage of its position in the intersection of two avenues and invites to surround it and discover the natural reserve of “El Pedregal”. The proposal is open to different sides, responding to the flows of people that approach from the university and from the different neighborhoods that surround it. CETRAM is much more than a transition space, here it becomes also a destination. Instead of being imposed on the natural reserve, it is open and infiltrated by it and by the cultural zone of the campus. The building is a continuation of the landscape, not only visually but quite literally. The same peculiar volcanic stones that exist in the area lift and frame a center where the boundaries between nature, culture and infrastructure become blurry and the everyday experience of commuting pluralizes, opening unforeseen possibilities."],"imgs":[["cetram-01",1600,1517],["cetram-02",1600,1188],["cetram-03",1600,1457],["cetram-04",1600,1062],["cetram-05",1600,1062],["cetram-06",1600,1062],["cetram-07",1600,1200],["cetram-08",1600,1200],["cetram-09",1600,1200]],"cover":["cetram-cover",1600,1200],"video":null},{"slug":"funerary","title":"Funerary Complex","place":"Mérida, Mexico","year":"2013","credits":[["Design","Ramon Cordova Gonzalez"]],"paras":["Mid the uneasy wanderings of paleolithic man, the dead were the first to have a permanent dwelling: a cavern, a mound marked by a cairn, a collective barrow. These were landmarks to which the living probably returned at intervals, to commune with or placate the ancestral spirits. (…) The city of the dead antedates the city of the living. In one sense, indeed, the city of the dead is the forerunner, almost the core, of every living city. Urban life spans the historic space between the earliest burial ground for dawn man and the final cemetery, the Necropolis, in which one civilization after another has met its end. Mumford, 1961","The city of Merida, in the south-east of Mexico, has an important demand for funerary infrastructure. The existing one not only lacks the capacity to attend the population, but also quality of service and spaces. The site is located next to the city’s ring road. A very noisy and busy area. If this building is meant to be a place of farewell and final rest, how to approach the project within the given circumstances?","The program included a cemetery area. Therefore, the scheme departs from the premise that this open and most vulnerable component had to be positioned as far away from the street as possible in order to avoid the noise. Thus, the building becomes a buffer and a transition that separates the street from the cemetery, the alive from the death.","Since the building works as a threshold, its materiality and the sequence of spaces aim to create an atmosphere that uses life and death as catalysts to promote solitude and reflection. These moments open up different possibilities of understanding and being.","The intense and complex circumstances in which those who have just lost someone find themselves was the departure point for the design and distribution of the funeral rooms where the service takes place. Each room is divided in such a way that as one gets closer to the coffin area the spaces become more private and intimate, giving the possibility not only to adapt the service according to the amount of people that attends, but also for the family to remain apart from the rest if they wish so, to the point where they can even access and exit the building without being seen."],"imgs":[["funerary-01",1600,1558],["funerary-02",1600,949],["funerary-03",1600,1165],["funerary-04",1600,1075],["funerary-05",1600,1075],["funerary-06",1600,1164],["funerary-07",1600,945],["funerary-08",1600,1120],["funerary-09",1600,1200],["funerary-10",1600,1062]],"cover":["funerary-cover",1600,1558],"video":null}];
+const ORDER=['sansusi','arko','kisezers','t32','fp20','ecologiasinf','ecologies','cetram','funerary'];
+const PUBS=[
+ ['2023','Towards Spatial Immanence: Morphogenetic Capacities of Territorial Assemblages met by Speculative Design','Ramon Cordova Gonzalez and Signe Pērkone','Book chapter in: (BUILDING) NEW PERSPECTIVES through Practice-led Research in Art, Design and Architecture. Symposium Proceedings. L. Jākobsone, D. Köring, E. Sommeregger, D. Suhanova, M. Traumane (Eds.). Riga, Latvia, Art Academy of Latvia.'],
+ ['2022','Processual Development Vision as a Material-Discursive Tool / Approaching a Disused Kisezers Waterfront Territory in Ciekurkalns','Signe Pērkone and Ramon Cordova Gonzalez','Journal article in: ADAMarts vol 2, J. Lejnieks, Z. Vēja (Eds.). Riga, Latvia, RISEBA University of Business, Arts and Technology.'],
+ ['2021','Monster as a Tool for Thinking. Learning from Spatial Practices in Abnormal Territories','Ramon Cordova Gonzalez and Signe Pērkone','Book chapter in: Monstrous Ontologies: Politics Ethics Materiality, C. Nirta, A. Pavoni (Eds.). London, United Kingdom, Vernon Press.'],
+ ['2021','Tactical Urbanism','Signe Pērkone and Ramon Cordova Gonzalez','Article in: Latvijas Arhitektūra 154(3), H. Gūtmane, J. Balicka (Eds.). Riga, Latvia.'],
+ ['2019','Ecologies of migration. Metabolic borderscapes and relational architecture','Dr.ir. Heidi Sohn and Ramon Cordova Gonzalez','Book chapter in: Contested Borderscapes. Transnational Geographies vis-à-vis Fortress Europe, D. Gouvias, C. Petropoulou, C. Tsavdaroglou (Eds.). Thessaloniki-Mytilene, CC – Invisible Cities. Mytilini, Greece.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bySlug={};P.forEach(p=>bySlug[p.slug]=p);
+const list=ORDER.map(s=>bySlug[s]).filter(Boolean);
+
+/* grain texture, drawn once */
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const R=document.documentElement.style;for(let n=0;n<4;n++){const d=x.createImageData(256,256);
+ for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
+ x.putImageData(d,0,0);R.setProperty('--n'+n,'url('+c.toDataURL()+')');}R.setProperty('--nsz',(256/(devicePixelRatio||1))+'px');}
+
+document.getElementById('home').href=LANDING;
+document.getElementById('archLink').href=ARCHIVE;
+
+document.getElementById('tiles').innerHTML=list.map(p=>
+ '<a class="tile" href="#p-'+esc(p.slug)+'"><div class="grain"><img src="img/'+esc(p.cover[0])+'_s.jpg" alt="" loading="lazy"></div>'+
+ '<h3>'+esc(p.title)+'</h3><p>'+esc(p.place)+', '+esc(p.year)+'</p></a>').join('');
+
+document.getElementById('pubs').innerHTML=PUBS.map(r=>'<li><span class="y">'+r[0]+'</span><div><h3>'+esc(r[1])+'</h3><p class="a">'+esc(r[2])+'</p><p class="w">'+esc(r[3])+'</p></div></li>').join('');
+
+let gal=[];
+function renderProject(p){
+  const i=list.indexOf(p),prev=list[(i-1+list.length)%list.length],next=list[(i+1)%list.length];
+  gal=p.imgs.length?p.imgs:[p.cover];
+  const txt=p.paras.map(t=>/Mumford, 1961$/.test(t)?'<blockquote>'+esc(t.replace(/\s*Mumford, 1961$/,''))+'<cite>Lewis Mumford, 1961</cite></blockquote>':'<p>'+esc(t)+'</p>').join('');
+  const cred=p.credits.length?'<dl>'+p.credits.map(c=>'<dt>'+esc(c[0])+'</dt><dd>'+esc(c[1])+'</dd>').join('')+'</dl>':'';
+  const vid=p.video?'<figure class="vid"><video controls preload="none" playsinline poster="video/'+esc(p.video.replace('.mp4','-poster.jpg'))+'" src="video/'+esc(p.video)+'"></video><figcaption>Video, '+esc(p.year)+'</figcaption></figure>':'';
+  const imgs=gal.map((m,j)=>{const wide=m[1]/m[2]>1.9||(gal.length%2===1&&j===0);return '<button class="'+(wide?'wide':'')+'" data-j="'+j+'" aria-label="Enlarge image '+(j+1)+'"><img src="img/'+esc(m[0])+'.jpg" srcset="img/'+esc(m[0])+'_s.jpg 720w, img/'+esc(m[0])+'.jpg 1600w" sizes="(max-width:560px) 92vw, '+(wide?'92vw':'46vw')+'" width="'+m[1]+'" height="'+m[2]+'" alt="'+esc(p.title)+', image '+(j+1)+'" loading="lazy"></button>';}).join('');
+  const v=document.getElementById('v-project');
+  v.innerHTML='<a class="back" href="#work">← All work</a>'+
+    '<div class="ph"><div><h1>'+esc(p.title)+'</h1><p class="meta">'+esc(p.place)+', '+esc(p.year)+'</p>'+cred+'</div><div class="txt">'+txt+'</div></div>'+
+    vid+'<div class="gal">'+imgs+'</div>'+
+    '<nav class="pn" aria-label="More projects"><a href="#p-'+esc(prev.slug)+'"><span>Previous</span>'+esc(prev.title)+'</a><a href="#p-'+esc(next.slug)+'" style="text-align:right"><span>Next</span>'+esc(next.title)+'</a></nav>';
+  v.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>openLb(+b.dataset.j));
+  document.title=p.title+': Ramon Cordova';
+}
+
+function route(){
+  const h=location.hash.slice(1)||'work';
+  let view=h, p=null;
+  if(h.startsWith('p-')){p=bySlug[h.slice(2)];view=p?'project':'work';}
+  if(!['work','publications','contact','project'].includes(view))view='work';
+  if(p)renderProject(p);else document.title='Ramon Cordova: Architecture and Research';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(view==='project'?'work':view)));
+  if(document.querySelector('.top nav a[aria-current]'))document.querySelector('.top nav a[aria-current]').setAttribute('aria-current','page');
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let cur=0,lastFocus=null;
+const show=j=>{cur=(j+gal.length)%gal.length;lbi.src='img/'+gal[cur][0]+'.jpg';lbi.alt='Image '+(cur+1);lbc.textContent=String(cur+1).padStart(2,'0')+' / '+String(gal.length).padStart(2,'0');};
+function openLb(j){lastFocus=document.activeElement;show(j);lb.classList.add('on');document.getElementById('lbx').focus();}
+const closeLb=()=>{lb.classList.remove('on');if(lastFocus)lastFocus.focus();};
+document.getElementById('lbx').onclick=closeLb;
+document.getElementById('lbp').onclick=()=>show(cur-1);
+document.getElementById('lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
+route();
+}
+</script>
+</body>
+</html>
